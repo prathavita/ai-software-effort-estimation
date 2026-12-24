@@ -9,21 +9,40 @@ public class DatasetGenerator {
         HashMap<String, String[]> categories =
             TaskTaxonomy.getCategories();
 
+        String[] complexities = {"Low", "Medium", "High"};
+
         int total = 0;
+        int descriptionCount = 0;
 
         for (String category : categories.keySet()) {
-            total += categories.get(category).length;
+
+            String[] subtypes = categories.get(category);
+
+            for (String subtype : subtypes) {
+
+                total++;
+
+                for (String complexity : complexities) {
+
+                    String description =
+                        TaskDescriptionGenerator.generateDescription(
+                            category,
+                            subtype,
+                            complexity
+                        );
+
+                    System.out.println(category + " | "
+                        + subtype + " | "
+                        + complexity + " | "
+                        + description);
+
+                    descriptionCount++;
+                }
+            }
         }
 
         System.out.println("Total categories: " + categories.size());
         System.out.println("Total subcategories: " + total);
-
-        System.out.println("Generated descriptions:");
-
-        for (int i = 0; i < 10; i++) {
-            System.out.println(
-                TaskDescriptionGenerator.generateDescription()
-            );
-        }
+        System.out.println("Generated descriptions: " + descriptionCount);
     }
 }
