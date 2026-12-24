@@ -1,7 +1,6 @@
 package com.effortestimation.dataset;
 
 import java.util.HashMap;
-import java.util.Arrays;
 
 public class DatasetGenerator {
 
@@ -13,16 +12,18 @@ public class DatasetGenerator {
         int total = 0;
 
         for (String category : categories.keySet()) {
-
-            String[] subtypes = categories.get(category);
-
-            System.out.println(category);
-            System.out.println(Arrays.toString(subtypes));
-
-            total += subtypes.length;
+            total += categories.get(category).length;
         }
 
         System.out.println("Total categories: " + categories.size());
         System.out.println("Total subcategories: " + total);
+
+        System.out.println("Generated descriptions:");
+
+        for (int i = 0; i < 10; i++) {
+            System.out.println(
+                TaskDescriptionGenerator.generateDescription()
+            );
+        }
     }
 }
