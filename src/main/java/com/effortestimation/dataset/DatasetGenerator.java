@@ -125,64 +125,15 @@ public class DatasetGenerator {
         return dataset;
     }
 
-    public static void main(String[] args) {
+   public static void main(String[] args)
+        throws java.io.IOException {
 
-        ArrayList<Task> dataset =
-            generateDataset(DATASET_SIZE);
+    ArrayList<Task> dataset = generateDataset(10000);
 
-        System.out.println(
-            "Total tasks generated: " + dataset.size()
-        );
+    DatasetValidator.validate(dataset);
 
-        System.out.println("\nFirst 5 generated tasks:");
-
-        for (int i = 0; i < 5; i++) {
-
-            Task task = dataset.get(i);
-
-            System.out.println("\n-------------------------");
-
-            System.out.println("ID: " + task.getTaskId());
-
-            System.out.println(
-                "Description: " + task.getTaskDescription()
-            );
-
-            System.out.println(
-                "Category: " + task.getTaskType()
-            );
-
-            System.out.println(
-                "Subtype: " + task.getTaskSubtype()
-            );
-
-            System.out.println(
-                "Complexity: " + task.getComplexity()
-            );
-
-            System.out.println(
-                "LOC: " + task.getEstimatedLoc()
-            );
-
-            System.out.println(
-                "Experience: " + task.getDeveloperExperience()
-            );
-
-            System.out.println(
-                "Dependencies: " + task.getDependencyCount()
-            );
-
-            System.out.println(
-                "Familiarity: " + task.getTechnologyFamiliarity()
-            );
-
-            System.out.println(
-                "Clarity: " + task.getRequirementClarity()
-            );
-
-            System.out.println(
-                "Effort: " + task.getEffortHours() + " hours"
-            );
-        }
-    }
-}
+    CsvExporter.export(
+        dataset,
+        "data/software_effort_dataset.csv"
+    );
+}}
